@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "feedback-triage"
+version = "0.3.0"
+description = "Turn raw reviews, tickets and survey responses into a structured triage report, locally."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "gaaiyun" }]
+keywords = ["feedback", "reviews", "sentiment", "aspect", "triage", "nlp", "cli"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Text Processing :: Linguistic",
+    "Environment :: Console",
+]
+# Core engine is stdlib-only on purpose: no GPU, no model download, pip-and-go.
+dependencies = []
+
+[project.optional-dependencies]
+# Optional accuracy upgrade. The pipeline runs without these; the lexicon
+# backend is used as a fallback whenever they are missing.
+transformers = [
+    "transformers>=4.30",
+    "torch>=2.0",
+    "sentence-transformers>=2.2",
+    "keybert>=0.8",
+]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+feedback-triage = "feedback_triage.cli:main"
+
+[project.urls]
+Repository = "https://github.com/gaaiyun/feedback-triage"
+
+[tool.setuptools]
+packages = ["feedback_triage", "feedback_triage.data"]
+
+[tool.setuptools.package-data]
+"feedback_triage.data" = ["*.csv", "*.jsonl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
